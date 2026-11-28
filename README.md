@@ -50,14 +50,14 @@ Right now I'm designing and building three lending journeys. For each one I map 
 
 <br>
 
-<a href="https://saikiran1madasu.github.io/saikiran1madasu/game/">
+<a href="https://saikiran1madasu.github.io/Saikiran1madasu/game/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/game-dark.svg">
   <img src="./assets/game-light.svg" alt="Got a minute? Test your design eye. Play Pixel Perfect, 5 tiny design tasks." width="100%">
 </picture>
 </a>
 
-🎮 **[Play Pixel Perfect](https://saikiran1madasu.github.io/saikiran1madasu/game/)**, a 1-minute design eye test I built. Can you score 500?
+🎮 **[Play Pixel Perfect](https://saikiran1madasu.github.io/Saikiran1madasu/game/)**, a 1-minute design eye test I built. Can you score 500?
 
 <br>
 
