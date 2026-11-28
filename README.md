@@ -99,4 +99,5 @@ Right now I'm designing and building three lending journeys. For each one I map 
 </picture>
 
 **Portfolio** &nbsp;[saikiran1madasu.github.io/portfolio](https://saikiran1madasu.github.io/portfolio)<br>
-**Email** &nbsp;[Saikiran123.madasu@gmail.com](mailto:Saikiran123.madasu@gmail.com)
+**Email** &nbsp;[Saikiran123.madasu@gmail.com](mailto:Saikiran123.madasu@gmail.com)<br>
+**LinkedIn** &nbsp;[linkedin.com/in/madasusaikiran](https://www.linkedin.com/in/madasusaikiran)
