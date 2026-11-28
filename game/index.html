@@ -4,184 +4,267 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Perfect · a design eye test by Sai Kiran</title>
-<meta name="description" content="A 1-minute design eye test. Center, space, align and pick. How close can you get?">
+<meta name="description" content="A 1-minute design eye test. Center, space, align, pick and match. How close can you get to 500?">
+<meta property="og:title" content="Pixel Perfect · how good is your design eye?">
+<meta property="og:description" content="5 tiny design tasks. 1 minute. Can you score 500?">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#fff;--ink:#1B1B1A;--body:#4A4945;--muted:#8B8A84;--rule:#E4E1DA;--frame:#C9C6BF;--pen:#E2560B;--soft:#FFF1E8;--card:#FFFFFF;--chip:#F4F2EE}
-@media (prefers-color-scheme:dark){:root{--paper:#0D1117;--ink:#ECE8E1;--body:#B8B4AC;--muted:#8A877F;--rule:#2B2F36;--frame:#3A3E46;--pen:#FF8A3D;--soft:#2A1A10;--card:#161B22;--chip:#1E242C}}
+:root{--paper:#FAF9F6;--panel:#FFFFFF;--ink:#1B1B1A;--body:#4A4945;--muted:#8B8A84;--rule:#E4E1DA;--frame:#C9C6BF;--pen:#E2560B;--pen2:#FF8A3D;--soft:#FFF1E8;--chip:#F4F2EE;--ok:#1F9D55;--shadow:0 1px 2px rgba(27,27,26,.06),0 12px 32px -12px rgba(27,27,26,.18)}
+@media (prefers-color-scheme:dark){:root{--paper:#0D1117;--panel:#141A22;--ink:#ECE8E1;--body:#B8B4AC;--muted:#8A877F;--rule:#252B33;--frame:#3A3E46;--pen:#FF8A3D;--pen2:#FFB27A;--soft:#2A1A10;--chip:#1C232C;--ok:#3DD68C;--shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7)}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font:16px/1.5 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;min-height:100vh;
+body{font:16px/1.5 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;
  background-image:radial-gradient(var(--rule) 1.2px,transparent 1.3px);background-size:22px 22px}
-.wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:500}
-.top a{color:var(--muted);text-decoration:none}.top a:hover{color:var(--pen)}
-.lbl::before{content:"";display:inline-block;width:9px;height:9px;border:1.6px solid var(--pen);margin-right:8px;vertical-align:-1px}
-h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,11vw,64px);line-height:1;margin:22px 0 6px;letter-spacing:-.5px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit}
+/* toolbar */
+.bar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:8px 8px 8px 12px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap}
+.logo i{width:14px;height:14px;border:2px solid var(--pen);border-radius:3px;position:relative}
+.logo i::after{content:"";position:absolute;inset:3px;background:var(--pen);border-radius:1px}
+.steps{display:flex;gap:4px;margin:0 auto}
+.steps span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--muted);background:var(--chip);transition:all .3s}
+.steps span.on{background:var(--ink);color:var(--paper)}
+.steps span.done{background:var(--soft);color:var(--pen)}
+.pts{font:600 13px "JetBrains Mono",monospace;background:var(--pen);color:#fff;padding:6px 10px;border-radius:9px;white-space:nowrap;min-width:72px;text-align:center}
+.pts.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.back{font-size:12px;color:var(--muted);text-decoration:none;font-weight:500}
+.back:hover{color:var(--pen)}
+/* card */
+.card{margin-top:18px;background:var(--panel);border:1px solid var(--rule);border-radius:18px;box-shadow:var(--shadow);padding:22px;position:relative;overflow:hidden}
+.screen{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.eyebrow{font:600 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--pen)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,13vw,84px);line-height:.95;margin:10px 0 4px;letter-spacing:-1px}
 h1 i{color:var(--pen)}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:34px;line-height:1.05;margin:4px 0 6px}
 .hand{font-family:Caveat,cursive;font-weight:600;color:var(--pen);font-size:24px;transform:rotate(-2deg);display:inline-block}
-p.lead{color:var(--body);margin:8px 0 22px;max-width:44ch}
-.frame{position:relative;margin-top:34px;border:1.2px dashed var(--frame);border-radius:6px;padding:20px;background:var(--paper)}
-.frame .name{position:absolute;top:-22px;left:0;font-size:12px;color:var(--muted);font-weight:500}
-.frame .size{position:absolute;top:-22px;right:0;font-size:12px;color:var(--muted)}
-.corner{position:absolute;width:14px;height:14px;border-color:var(--pen);border-style:solid;border-width:0}
-.c1{top:4px;left:4px;border-top-width:2px;border-left-width:2px}.c2{top:4px;right:4px;border-top-width:2px;border-right-width:2px}
-.c3{bottom:4px;left:4px;border-bottom-width:2px;border-left-width:2px}.c4{bottom:4px;right:4px;border-bottom-width:2px;border-right-width:2px}
-.round{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.round b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1.1}
-.round span{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
-.task{color:var(--body);margin:0 0 14px;font-size:15px}
-.stage{position:relative;width:320px;height:240px;margin:0 auto;border:1.4px solid var(--ink);border-radius:14px;background:var(--card);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lead{color:var(--body);margin:10px 0 18px;max-width:46ch}
+.task{color:var(--body);margin:0 0 16px;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:18px 0 22px}
+.rules div{display:flex;gap:10px;align-items:center;border:1px dashed var(--frame);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:500}
+.rules b{font:600 12px "JetBrains Mono",monospace;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--soft);color:var(--pen);flex:none}
+.by{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13px;color:var(--muted)}
+.by svg{flex:none}
+/* canvas */
+.canvas{position:relative;border-radius:14px;background:var(--chip);background-image:radial-gradient(var(--rule) 1px,transparent 1.2px);background-size:16px 16px;padding:34px 0 26px;margin:0 -6px}
+.artlabel{position:absolute;top:10px;left:16px;font:500 11px "JetBrains Mono",monospace;color:var(--muted)}
+.stage{position:relative;width:320px;height:240px;margin:0 auto;border-radius:16px;background:var(--panel);box-shadow:0 0 0 1.4px var(--ink),var(--shadow);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .el{position:absolute}
-.drag{cursor:grab;outline:1.5px dashed var(--pen);outline-offset:3px}
-.drag:active{cursor:grabbing}
-.btn{height:40px;border-radius:8px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
-.box{background:var(--chip);border:1.4px solid var(--ink);border-radius:8px}
+.drag{cursor:grab;transition:box-shadow .2s}
+.drag::before{content:"";position:absolute;inset:-5px;border:1.5px solid var(--pen);border-radius:inherit;pointer-events:none}
+.drag .h{position:absolute;width:7px;height:7px;background:var(--panel);border:1.5px solid var(--pen);pointer-events:none}
+.drag .h1{left:-9px;top:-9px}.drag .h2{right:-9px;top:-9px}.drag .h3{left:-9px;bottom:-9px}.drag .h4{right:-9px;bottom:-9px}
+.drag.grab{cursor:grabbing;box-shadow:0 10px 24px -8px rgba(226,86,11,.55)}
+.btn{height:40px;border-radius:10px;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.box{background:var(--chip);border:1.4px solid var(--ink);border-radius:10px}
 .line{height:8px;border-radius:4px;background:var(--rule)}
-.ghost{position:absolute;border:2px dashed var(--pen);border-radius:8px;pointer-events:none;opacity:0;transition:opacity .3s}
+.ghost{position:absolute;border:2px dashed var(--pen);border-radius:10px;pointer-events:none;opacity:0;transition:opacity .4s .1s}
 .show .ghost{opacity:1}
-.red{position:absolute;background:var(--pen);pointer-events:none}
-.redtxt{position:absolute;font-size:11px;font-weight:600;color:var(--pen);pointer-events:none;white-space:nowrap}
-.hint{font-family:Caveat,cursive;font-weight:600;color:var(--pen);font-size:20px;text-align:center;margin:10px 0 0;min-height:30px}
+.red{position:absolute;background:var(--pen);pointer-events:none;animation:grow .4s}
+@keyframes grow{from{transform:scaleX(0)}}
+.redtxt{position:absolute;font:600 11px "JetBrains Mono",monospace;color:#fff;background:var(--pen);padding:2px 6px;border-radius:5px;pointer-events:none;white-space:nowrap;animation:in .3s}
+.redtxt.m{background:transparent;color:var(--muted);padding:0}
+.hint{font-family:Caveat,cursive;font-weight:600;color:var(--pen);font-size:22px;text-align:center;margin:12px 0 0;min-height:32px}
+/* result toast */
+.toast{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--pen);animation:in .35s}
+.toast b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;line-height:1}
+.toast span{font:600 14px "JetBrains Mono",monospace;color:var(--pen)}
+.toast.zero{background:var(--chip);border-color:var(--frame)}
 .row{display:flex;gap:10px;margin-top:16px}
-button.cta{flex:1;font:600 15px Inter,sans-serif;padding:13px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
-button.cta.alt{background:transparent;color:var(--ink)}
-button.cta:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.4px solid var(--frame);border-radius:10px;background:var(--card);cursor:pointer;font:500 14px Inter,sans-serif;color:var(--ink);text-align:left}
+.cta{flex:1;font-weight:600;font-size:15px;padding:14px 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(27,27,26,.5)}
+.cta:active{transform:translateY(1px)}
+.cta.pen{background:var(--pen);border-color:var(--pen);color:#fff}
+.cta.alt{background:transparent;color:var(--ink)}
+.cta:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.cta:focus-visible,.opt:focus-visible,input:focus-visible,.drag:focus-visible{outline:2px solid var(--pen);outline-offset:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.4px solid var(--rule);border-radius:12px;background:var(--panel);cursor:pointer;font:500 14px Inter,sans-serif;color:var(--ink);text-align:left;transition:border-color .2s,transform .15s}
+.opt:hover{transform:translateY(-1px);border-color:var(--frame)}
+.opt.sel{border-color:var(--ink)}
 .opt i{width:22px;height:22px;border-radius:50%;border:1px solid var(--frame);flex:none}
-.opt.ok{border-color:#1F9D55;box-shadow:0 0 0 2px #1F9D5533}.opt.bad{border-color:var(--pen);box-shadow:0 0 0 2px #E2560B33}
-input[type=range]{width:100%;accent-color:var(--pen);margin-top:16px}
-.score{display:flex;gap:6px;margin-top:18px}
-.score i{flex:1;height:6px;border-radius:3px;background:var(--rule)}
-.score i.on{background:var(--pen)}
+.opt small{margin-left:auto;font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.opt.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
+.opt.bad{border-color:var(--pen);box-shadow:0 0 0 3px color-mix(in srgb,var(--pen) 20%,transparent)}
+.slider{margin-top:18px;display:flex;align-items:center;gap:12px;font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+input[type=range]{flex:1;accent-color:var(--pen);height:24px}
+/* end */
 .end{text-align:center}
-.big{font-family:"Instrument Serif",serif;font-size:96px;line-height:1;margin:6px 0}
-.big small{font-size:32px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-.links a{padding:10px 14px;border:1.4px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.gauge{width:200px;height:200px;margin:8px auto 0;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .num{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.gauge .num b{font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1}
+.gauge .num small{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.grade{display:inline-block;margin-top:10px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--pen)}
+.breakdown{margin:20px 0 6px;display:grid;gap:8px;text-align:left}
+.breakdown div{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:13px;font-weight:500}
+.breakdown i{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;position:relative}
+.breakdown i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--pen);border-radius:4px;animation:fill .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes fill{from{width:0}}
+.breakdown span{font:600 12px "JetBrains Mono",monospace;text-align:right}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.links a{padding:10px 14px;border:1.4px solid var(--rule);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .2s}
+.links a:hover{border-color:var(--ink)}
 .links a.p{border-color:var(--pen);color:var(--pen)}
-.foot{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+.foot{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 .foot a{color:var(--pen);text-decoration:none}
+/* confetti */
+.conf{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:fall 1.4s cubic-bezier(.2,.6,.4,1) forwards;z-index:9}
+@keyframes fall{to{transform:translate(var(--dx),420px) rotate(var(--r));opacity:0}}
+@media (max-width:420px){.steps span{width:22px;height:22px}.logo span{display:none}.card{padding:18px}.breakdown div{grid-template-columns:90px 1fr 40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="lbl">Frame / Game</span><a href="https://github.com/Saikiran1madasu">← back to GitHub</a></div>
-  <h1>Pixel <i>Perfect</i></h1>
-  <span class="hand">how good is your design eye?</span>
-  <p class="lead">Five tiny design tasks. Drag, slide or pick, then check how close you got. Takes about a minute.</p>
-  <div class="frame" id="frame">
-    <span class="name" id="fname">Round 1 of 5</span><span class="size" id="fsize">320 × 240</span>
-    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-    <div id="app"></div>
+  <div class="bar">
+    <div class="logo"><i></i><span>Pixel Perfect</span></div>
+    <div class="steps" id="steps"></div>
+    <div class="pts" id="pts">0 pts</div>
   </div>
-  <p class="foot">Made with care by <a href="https://github.com/Saikiran1madasu">Madasu Sai Kiran</a>, UX/UI designer and UI developer.</p>
+  <div class="card" id="card"><div id="app"></div></div>
+  <p class="foot">A tiny game by <a href="https://github.com/Saikiran1madasu">Madasu Sai Kiran</a>, UX/UI designer and UI developer · <a class="back" href="https://github.com/Saikiran1madasu">back to GitHub</a></p>
 </div>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
-const app=document.getElementById('app');
-const scores=[];let idx=0;
+const app=document.getElementById('app'),card=document.getElementById('card'),ptsEl=document.getElementById('pts'),stepsEl=document.getElementById('steps');
+const scores=[];let idx=-1;
 const rnd=(a,b)=>Math.round(a+Math.random()*(b-a));
-const away=(target,min,max,gap)=>{let v;do{v=rnd(min,max)}while(Math.abs(v-target)<gap);return v};
+const away=(t,min,max,gap)=>{let v;do{v=rnd(min,max)}while(Math.abs(v-t)<gap);return v};
 const pts=(err,k)=>Math.max(0,Math.round(100-err*k));
+const total=()=>scores.reduce((a,b)=>a+b,0);
 function lum(hex){const c=hex.match(/\w\w/g).map(x=>{x=parseInt(x,16)/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
 function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+const H='<i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>';
 
-function draggable(el,axis,min,max,onMove){
+function countTo(el,to,fmt){const from=parseInt(el.dataset.v||0),t0=performance.now();el.dataset.v=to;
+  (function f(t){const p=Math.min(1,(t-t0)/600),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=fmt(v);if(p<1)requestAnimationFrame(f)})(t0)}
+function confetti(n=40){const cs=['#E2560B','#FF8A3D','#1B1B1A','#FFD7C2','#C9C6BF'];for(let i=0;i<n;i++){const c=$(`<i class="conf"></i>`);
+  c.style.left=rnd(5,95)+'%';c.style.background=cs[i%cs.length];c.style.setProperty('--dx',rnd(-80,80)+'px');c.style.setProperty('--r',rnd(-540,540)+'deg');c.style.animationDelay=(Math.random()*.25)+'s';
+  card.append(c);setTimeout(()=>c.remove(),1800)}}
+function steps(){stepsEl.innerHTML=rounds.map((_,i)=>`<span class="${i<scores.length?'done':i===idx?'on':''}">${i+1}</span>`).join('')}
+
+let SC=1;
+function fit(){const c=app.querySelector('.canvas'),st=app.querySelector('.stage');if(!c||!st)return;SC=Math.min(1,(c.clientWidth-12)/320);st.style.transform=SC<1?`scale(${SC})`:'';st.style.transformOrigin='top center';st.style.marginBottom=SC<1?(240*(SC-1))+'px':'';const m=SC<1?((c.clientWidth-320)/2)+'px':'';st.style.marginLeft=st.style.marginRight=m||'auto'}
+addEventListener('resize',fit);
+function draggable(el,axis,min,max){
   let sx,sy,ox,oy,on=false;
-  el.addEventListener('pointerdown',e=>{on=true;el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.left);oy=parseFloat(el.style.top)});
+  el.addEventListener('pointerdown',e=>{on=true;el.classList.add('grab');el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.left);oy=parseFloat(el.style.top)});
   el.addEventListener('pointermove',e=>{if(!on)return;
-    if(axis==='x'){el.style.left=Math.min(max,Math.max(min,ox+e.clientX-sx))+'px'}
-    else{el.style.top=Math.min(max,Math.max(min,oy+e.clientY-sy))+'px'}
-    onMove&&onMove()});
-  const end=()=>on=false;el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+    if(axis==='x')el.style.left=Math.round(Math.min(max,Math.max(min,ox+(e.clientX-sx)/SC)))+'px';
+    else el.style.top=Math.round(Math.min(max,Math.max(min,oy+(e.clientY-sy)/SC)))+'px'});
+  const end=()=>{on=false;el.classList.remove('grab')};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
   el.tabIndex=0;el.setAttribute('role','slider');
   el.addEventListener('keydown',e=>{const d=(e.shiftKey?10:1)*({ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key]||0);if(!d)return;e.preventDefault();
     const p=axis==='x'?'left':'top';el.style[p]=Math.min(max,Math.max(min,parseFloat(el.style[p])+d))+'px'});
 }
 
 const rounds=[
- {title:'Center it',task:'Drag the button so it sits exactly in the middle of the card.',
+ {key:'Center',title:'Center it',task:'Drag the button so it sits exactly in the middle of the card.',hint:'drag the selected button',
   build(st){
     st.append($('<div class="el line" style="left:40px;top:44px;width:240px"></div>'),$('<div class="el line" style="left:70px;top:64px;width:180px"></div>'),$('<div class="el line" style="left:90px;top:84px;width:140px"></div>'));
-    const T=100,g=$(`<div class="ghost" style="left:${T}px;top:150px;width:120px;height:40px"></div>`);
-    const b=$(`<div class="el btn drag" aria-label="Button position" style="left:${away(T,8,192,22)}px;top:150px;width:120px">Get started</div>`);
-    st.append(g,b);draggable(b,'x',0,200);
+    const T=100;st.append($(`<div class="ghost" style="left:${T}px;top:150px;width:120px;height:40px"></div>`));
+    const b=$(`<div class="el btn drag" aria-label="Button position, use arrow keys" style="left:${away(T,8,192,22)}px;top:150px;width:120px">Get started${H}</div>`);
+    st.append(b);draggable(b,'x',0,200);
     return()=>{const x=parseFloat(b.style.left),err=Math.abs(x-T);
-      if(err)st.append($(`<div class="red" style="left:${Math.min(x,T)}px;top:200px;width:${err}px;height:2px"></div>`),$(`<div class="redtxt" style="left:${Math.min(x,T)}px;top:206px">${err}px</div>`));
+      if(err)st.append($(`<div class="red" style="left:${Math.min(x,T)}px;top:204px;width:${err}px;height:2px;transform-origin:left"></div>`),$(`<div class="redtxt" style="left:${Math.min(x,T)+err/2-16}px;top:212px">${err}px</div>`));
       return{err,score:pts(err,4)}}}},
- {title:'Even spacing',task:'Drag the middle card so the two gaps are exactly equal.',
+ {key:'Spacing',title:'Even spacing',task:'Drag the middle card so the two gaps are exactly equal.',hint:'make both gaps match',
   build(st){
     const T=130;
     st.append($('<div class="el box" style="left:20px;top:80px;width:60px;height:80px"></div>'),$('<div class="el box" style="left:240px;top:80px;width:60px;height:80px"></div>'));
-    const g=$(`<div class="ghost" style="left:${T}px;top:80px;width:60px;height:80px"></div>`);
-    const m=$(`<div class="el box drag" aria-label="Middle card position" style="left:${away(T,84,176,16)}px;top:80px;width:60px;height:80px;background:var(--soft);border-color:var(--pen)"></div>`);
-    st.append(g,m);draggable(m,'x',80,180);
+    st.append($(`<div class="ghost" style="left:${T}px;top:80px;width:60px;height:80px"></div>`));
+    const m=$(`<div class="el box drag" aria-label="Middle card position, use arrow keys" style="left:${away(T,84,176,16)}px;top:80px;width:60px;height:80px;background:var(--soft);border-color:var(--pen)">${H}</div>`);
+    st.append(m);draggable(m,'x',80,180);
     return()=>{const x=parseFloat(m.style.left),a=x-80,b=240-(x+60),err=Math.abs(a-b)/2;
-      st.append($(`<div class="redtxt" style="left:${80+a/2-8}px;top:170px">${a}</div>`),$(`<div class="redtxt" style="left:${x+60+b/2-8}px;top:170px">${b}</div>`));
+      st.append($(`<div class="red" style="left:80px;top:178px;width:${a}px;height:2px;transform-origin:left"></div>`),$(`<div class="red" style="left:${x+60}px;top:178px;width:${b}px;height:2px;transform-origin:left"></div>`));
+      st.append($(`<div class="redtxt" style="left:${80+a/2-12}px;top:186px">${a}</div>`),$(`<div class="redtxt" style="left:${x+60+b/2-12}px;top:186px">${b}</div>`));
       return{err,score:pts(err,6)}}}},
- {title:'Line it up',task:'Drag the icon up or down so it is vertically centered in the row.',
+ {key:'Align',title:'Line it up',task:'Drag the icon up or down so it is vertically centered in the row.',hint:'center it in the row',
   build(st){
     st.append($('<div class="el" style="left:16px;top:92px;width:288px;height:56px;border-top:1.4px solid var(--rule);border-bottom:1.4px solid var(--rule)"></div>'));
     st.append($('<div class="el" style="left:64px;top:108px;font-weight:600;font-size:16px;line-height:24px">Notifications</div>'));
     st.append($('<div class="el" style="left:252px;top:108px;width:40px;height:24px;border-radius:12px;background:var(--pen)"><i style="position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff"></i></div>'));
-    const T=108,g=$(`<div class="ghost" style="left:24px;top:${T}px;width:24px;height:24px;border-radius:6px"></div>`);
-    const ic=$(`<div class="el drag" aria-label="Icon position" style="left:24px;top:${away(T,40,176,14)}px;width:24px;height:24px;border-radius:6px;background:var(--ink)"></div>`);
-    st.append(g,ic);draggable(ic,'y',20,196);
+    const T=108;st.append($(`<div class="ghost" style="left:24px;top:${T}px;width:24px;height:24px;border-radius:7px"></div>`));
+    const ic=$(`<div class="el drag" aria-label="Icon position, use arrow keys" style="left:24px;top:${away(T,40,176,14)}px;width:24px;height:24px;border-radius:7px;background:var(--ink)">${H}</div>`);
+    st.append(ic);draggable(ic,'y',20,196);
     return()=>{const y=parseFloat(ic.style.top),err=Math.abs(y-T);
-      if(err)st.append($(`<div class="red" style="left:54px;top:${Math.min(y,T)+12}px;width:2px;height:${err}px"></div>`),$(`<div class="redtxt" style="left:58px;top:${Math.min(y,T)+12+err/2-7}px">${err}px</div>`));
+      if(err)st.append($(`<div class="red" style="left:56px;top:${Math.min(y,T)+12}px;width:2px;height:${err}px"></div>`),$(`<div class="redtxt" style="left:62px;top:${Math.min(y,T)+12+err/2-9}px">${err}px</div>`));
       return{err,score:pts(err,5)}}}},
- {title:'Readable?',task:'Which label color passes accessibility (WCAG AA, 4.5:1) on this orange button?',choice:true,
+ {key:'Contrast',title:'Readable?',task:'Which label color passes accessibility (WCAG AA, 4.5:1) on this orange button?',choice:true,hint:'pick one',
   build(st,root){
     const bg='#E2560B',cs=[['#FFFFFF','White'],['#1B1B1A','Near black'],['#FFD7C2','Peach'],['#7A2E06','Dark rust']];
     const best=cs.map(c=>ratio(c[0],bg)).reduce((m,v,i,a)=>v>a[m]?i:m,0);
-    const lbl=$(`<div class="el btn" style="left:70px;top:96px;width:180px;height:48px;background:${bg};color:#FFFFFF;font-size:16px">Apply for a loan</div>`);st.append(lbl);
+    st.append($('<div class="el line" style="left:70px;top:56px;width:180px"></div>'),$('<div class="el line" style="left:100px;top:74px;width:120px"></div>'));
+    const lbl=$(`<div class="el btn" style="left:70px;top:112px;width:180px;height:48px;background:${bg};color:#FFFFFF;font-size:16px;transition:color .25s">Apply for a loan</div>`);st.append(lbl);
     const o=$('<div class="opts"></div>');let picked=null;
     cs.forEach((c,i)=>{const b=$(`<button class="opt" type="button"><i style="background:${c[0]}"></i>${c[1]}</button>`);
-      b.onclick=()=>{picked=i;lbl.style.color=c[0];o.querySelectorAll('.opt').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--ink)';root.querySelector('#go').disabled=false};o.append(b)});
-    root.querySelector('.stage').after(o);root.querySelector('#go').disabled=true;
-    return()=>{o.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;b.innerHTML+=` <small style="margin-left:auto;color:var(--muted)">${ratio(cs[i][0],bg).toFixed(1)}:1</small>`;if(i===best)b.classList.add('ok');else if(i===picked)b.classList.add('bad')});
-      return{err:picked===best?0:1,score:picked===best?100:0,msg:picked===best?'Nice. Most people pick white, but it fails here.':'White looks right but fails. The darkest one passes.'}}}},
- {title:'Match the corners',task:'Slide until the right card has the same corner radius as the left one.',slider:true,
+      b.onclick=()=>{picked=i;lbl.style.color=c[0];o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');root.querySelector('#go').disabled=false};o.append(b)});
+    root.querySelector('.canvas').after(o);root.querySelector('#go').disabled=true;
+    return()=>{o.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;b.insertAdjacentHTML('beforeend',`<small>${ratio(cs[i][0],bg).toFixed(1)}:1</small>`);if(i===best)b.classList.add('ok');else if(i===picked)b.classList.add('bad')});
+      return{err:picked===best?0:1,score:picked===best?100:0,msg:picked===best?'most people pick white, but it fails here':'white looks right, but only the darkest one passes'}}}},
+ {key:'Radius',title:'Match the corners',task:'Slide until the right card has the same corner radius as the left one.',slider:true,hint:'use the slider',
   build(st,root){
     const T=[8,12,20,28][rnd(0,3)],start=away(T,0,40,8);
-    st.append($(`<div class="el box" style="left:24px;top:50px;width:124px;height:140px;border-radius:${T}px"></div>`),$('<div class="redtxt" style="left:24px;top:198px;color:var(--muted)">reference</div>'));
-    const r=$(`<div class="el box" style="left:172px;top:50px;width:124px;height:140px;border-radius:${start}px;background:var(--soft);border-color:var(--pen)"></div>`);st.append(r);
-    const s=$(`<input type="range" min="0" max="40" value="${start}" aria-label="Corner radius">`);s.oninput=()=>r.style.borderRadius=s.value+'px';
-    root.querySelector('.stage').after(s);
-    return()=>{s.disabled=true;const v=+s.value,err=Math.abs(v-T);
-      st.append($(`<div class="redtxt" style="left:172px;top:198px">yours ${v}px · target ${T}px</div>`));
-      return{err,score:pts(err,7),msg:err===0?'pixel perfect!':err<=2?`so close, only ${err}px off`:`${err}px off, compare the two corners`}}}}
+    st.append($(`<div class="el box" style="left:24px;top:44px;width:124px;height:140px;border-radius:${T}px"></div>`),$('<div class="redtxt m" style="left:24px;top:196px">reference</div>'));
+    const r=$(`<div class="el box" style="left:172px;top:44px;width:124px;height:140px;border-radius:${start}px;background:var(--soft);border-color:var(--pen)"></div>`);st.append(r);
+    const s=$(`<div class="slider"><span>0</span><input type="range" min="0" max="40" value="${start}" aria-label="Corner radius"><span>40</span></div>`);
+    const inp=s.querySelector('input');inp.oninput=()=>r.style.borderRadius=inp.value+'px';
+    root.querySelector('.canvas').after(s);
+    return()=>{inp.disabled=true;const v=+inp.value,err=Math.abs(v-T);
+      st.append($(`<div class="redtxt" style="left:172px;top:196px">yours ${v} · target ${T}</div>`));
+      return{err,score:pts(err,7),msg:err===0?null:err<=2?`so close, only ${err}px off`:`${err}px off, compare the corners`}}}}
 ];
 
-function bar(){return '<div class="score">'+rounds.map((_,i)=>`<i class="${i<scores.length?'on':''}"></i>`).join('')+'</div>'}
+function intro(){
+  idx=-1;scores.length=0;ptsEl.dataset.v=0;ptsEl.textContent='0 pts';steps();
+  app.innerHTML=`<div class="screen"><div class="eyebrow">A 1-minute design eye test</div>
+  <h1>Pixel <i>Perfect</i></h1><span class="hand">how good is your design eye?</span>
+  <p class="lead">Five tiny design tasks. Drag, slide or pick, then see how many pixels you were off. Score 100 per round.</p>
+  <div class="rules">${rounds.map((r,i)=>`<div><b>${i+1}</b>${r.title}</div>`).join('')}</div>
+  <div class="row"><button class="cta pen" id="start">Start the test →</button></div>
+  <div class="by"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#0D1117"/><path d="M11 8 v16 l4-3.6 3 6.4 3-1.3-3-6.3h6z" fill="#E2560B" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  <span>Made by Sai Kiran, who designs it and then builds it.</span></div></div>`;
+  document.getElementById('start').onclick=()=>{idx=0;render()};
+}
 function render(){
-  const R=rounds[idx];document.getElementById('fname').textContent=`Round ${idx+1} of 5`;document.getElementById('fsize').textContent='320 × 240';
-  app.innerHTML=`<div class="round"><b>${R.title}</b><span>${scores.reduce((a,b)=>a+b,0)} pts</span></div><p class="task">${R.task}</p><div class="stage"></div><p class="hint">${R.choice?'pick one':R.slider?'use the slider':'drag the dashed thing'}</p><div class="row"><button class="cta" id="go">Check it</button></div>${bar()}`;
-  const st=app.querySelector('.stage');const check=R.build(st,app);
+  const R=rounds[idx];steps();
+  app.innerHTML=`<div class="screen"><div class="eyebrow">Round ${idx+1} of 5 · ${R.key}</div><h2>${R.title}</h2><p class="task">${R.task}</p>
+  <div class="canvas"><div class="artlabel">Artboard · 320 × 240</div><div class="stage"></div></div>
+  <p class="hint">${R.hint}</p><div id="fb"></div><div class="row"><button class="cta" id="go">Check it</button></div></div>`;
+  const st=app.querySelector('.stage');const check=R.build(st,app);fit();
   app.querySelector('#go').onclick=function(){
     if(this.dataset.done){idx++;return idx<rounds.length?render():end()}
-    const r=check();st.classList.add('show');scores.push(r.score);
-    app.querySelector('.hint').textContent=r.msg||(r.err===0?'pixel perfect!':r.err<=2?`so close, only ${r.err}px off`:r.err<=6?`${r.err}px off, not bad`:`${r.err}px off, the dashed box shows where`);
-    app.querySelector('.round span').textContent=scores.reduce((a,b)=>a+b,0)+' pts  (+'+r.score+')';
-    app.querySelector('.score').outerHTML=bar();
-    this.dataset.done=1;this.textContent=idx<rounds.length-1?'Next round →':'See my score →';
-    st.querySelectorAll('.drag').forEach(d=>{d.style.pointerEvents='none';d.classList.remove('drag')});
+    const r=check();st.classList.add('show');scores.push(r.score);steps();
+    const word=r.score>=100?'Pixel perfect':r.score>=90?'So close':r.score>=70?'Nice eye':r.score>0?'Not quite':'Missed it';
+    app.querySelector('.hint').textContent=r.msg||(r.err===0?'nailed it!':r.err<=2?`only ${r.err}px off`:`${r.err}px off, the dashed outline shows where`);
+    app.querySelector('#fb').innerHTML=`<div class="toast ${r.score?'':'zero'}"><b>${word}</b><span>+${r.score}</span></div>`;
+    countTo(ptsEl,total(),v=>v+' pts');ptsEl.classList.remove('bump');void ptsEl.offsetWidth;ptsEl.classList.add('bump');
+    if(r.score>=95)confetti(36);
+    this.dataset.done=1;this.textContent=idx<rounds.length-1?'Next round →':'See my score →';this.classList.add('pen');
+    st.querySelectorAll('.drag').forEach(d=>{d.style.pointerEvents='none';d.classList.remove('drag');d.querySelectorAll('.h').forEach(h=>h.remove())});
   };
 }
 function end(){
-  const t=scores.reduce((a,b)=>a+b,0);
-  const v=t>=460?['Pixel perfect.','You have a real designer’s eye. We should work together.']:t>=380?['Sharp eye.','A few pixels here and there. Designers would be proud.']:t>=260?['Getting there.','Not bad at all. Play again and beat it.']:['Ouch, pixels!','Don’t worry, that’s what designers are for.'];
-  document.getElementById('fname').textContent='Result';document.getElementById('fsize').textContent='';
-  app.innerHTML=`<div class="end"><span class="hand">${v[0]}</span><div class="big">${t}<small> / 500</small></div><p class="task" style="text-align:center">${v[1]}</p>
+  idx=rounds.length;steps();const t=total();
+  const v=t>=460?['Pixel perfect','You have a real designer’s eye. We should work together.']:t>=380?['Sharp eye','A few pixels here and there. Designers would be proud.']:t>=260?['Getting there','Not bad at all. Play again and beat it.']:['Ouch, pixels','Don’t worry, that’s what designers are for.'];
+  const C=2*Math.PI*86;
+  app.innerHTML=`<div class="screen end"><div class="eyebrow">Your result</div>
+  <div class="gauge"><svg width="200" height="200"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--chip)" stroke-width="12"/><circle id="arc" cx="100" cy="100" r="86" fill="none" stroke="var(--pen)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>
+  <div class="num"><b id="tot">0</b><small>out of 500</small></div></div>
+  <div class="grade">${v[0]}</div><p class="task" style="margin-top:12px">${v[1]}</p>
+  <div class="breakdown">${rounds.map((r,i)=>`<div>${r.title}<i style="--w:${scores[i]}%"></i><span>${scores[i]}</span></div>`).join('')}</div>
   <div class="row"><button class="cta" id="again">Play again</button><button class="cta alt" id="share">Copy my score</button></div>
   <div class="links"><a class="p" href="https://saikiran1madasu.github.io/portfolio">See my work</a><a href="https://www.linkedin.com/in/madasusaikiran">LinkedIn</a><a href="https://github.com/Saikiran1madasu">GitHub</a></div></div>`;
-  document.getElementById('again').onclick=()=>{scores.length=0;idx=0;render()};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('arc').style.strokeDashoffset=C*(1-t/500)}));
+  countTo(document.getElementById('tot'),t,x=>x);if(t>=380)setTimeout(()=>confetti(60),400);
+  document.getElementById('again').onclick=intro;
   document.getElementById('share').onclick=async function(){const txt=`I scored ${t}/500 on Pixel Perfect, a design eye test by Sai Kiran. ${location.href}`;try{await navigator.clipboard.writeText(txt);this.textContent='Copied!'}catch(e){this.textContent=t+' / 500'}};
 }
-render();
+intro();
 </script>
 </body>
 </html>

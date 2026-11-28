@@ -52,8 +52,8 @@ Right now I'm designing and building three lending journeys. For each one I map 
 
 <a href="https://saikiran1madasu.github.io/Saikiran1madasu/game/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/game-dark.svg">
-  <img src="./assets/game-light.svg" alt="Got a minute? Test your design eye. Play Pixel Perfect, 5 tiny design tasks." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/game-dark.gif">
+  <img src="./assets/game-light.gif" alt="Animated preview of Pixel Perfect, a design eye test game: drag a button to the center, even the spacing, pick a readable color, and get a score out of 500." width="100%">
 </picture>
 </a>
 
