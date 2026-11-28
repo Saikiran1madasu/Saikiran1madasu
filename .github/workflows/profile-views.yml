@@ -1,0 +1,37 @@
+name: Profile views
+
+on:
+  schedule:
+    - cron: "30 14 * * *"   # every day, 8:00 PM India time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the stats branch
+        run: |
+          git clone --depth 1 --branch stats "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" stats \
+          || (mkdir stats && cd stats && git init -q -b stats && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" && echo "date,raw,views" > views.csv)
+
+      - name: Read the hidden counter
+        working-directory: stats
+        run: |
+          RAW=$(curl -fsSL "https://komarev.com/ghpvc/?username=Saikiran1madasu" | grep -oE '>[0-9][0-9,]*<' | tail -1 | tr -d '>,<')
+          test -n "$RAW"
+          CHECKS=$(($(wc -l < views.csv)))   # each daily read adds 1, so take those out
+          VIEWS=$((RAW - CHECKS))
+          echo "$(date -u +%F),$RAW,$VIEWS" >> views.csv
+          tail -3 views.csv
+
+      - name: Save
+        working-directory: stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add views.csv
+          git commit -qm "Profile views $(date -u +%F)"
+          git push -q origin stats

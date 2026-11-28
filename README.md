@@ -112,3 +112,5 @@ Right now I'm designing and building three lending journeys. For each one I map 
 **Portfolio** &nbsp;[saikiran1madasu.github.io/portfolio](https://saikiran1madasu.github.io/portfolio)<br>
 **Email** &nbsp;[Saikiran123.madasu@gmail.com](mailto:Saikiran123.madasu@gmail.com)<br>
 **LinkedIn** &nbsp;[linkedin.com/in/madasusaikiran](https://www.linkedin.com/in/madasusaikiran)
+
+<img src="https://komarev.com/ghpvc/?username=Saikiran1madasu&color=ffffff&style=flat-square&label=%20" width="1" height="1" alt="">
